@@ -1,0 +1,107 @@
+/* =========================
+   게시판 상단
+========================= */
+
+.board-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   검색 영역
+========================= */
+
+.board-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   페이지 크기 선택
+========================= */
+
+.board-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   게시글 테이블
+========================= */
+
+.board-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.board-table th {
+    background: #3b82f6;
+    color: white;
+    padding: 12px;
+    text-align: center;
+}
+
+.board-table td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: center;
+}
+
+.board-table tbody tr {
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.board-table tbody tr:hover {
+    background: #f3f4f6;
+}
+
+/* 제목은 왼쪽 정렬 */
+
+.board-table td:nth-child(2) {
+    text-align: left;
+}
+
+/* =========================
+   페이지 번호
+========================= */
+
+.pagination {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.page-btn {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #d1d5db;
+    background: white;
+    color: #374151;   /* 추가 */
+    border-radius: 6px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.page-btn:hover {
+    background: #3b82f6;
+    color: white;
+}
+
+.page-btn:disabled {
+    background: #3b82f6;
+    color: white;
+    cursor: default;
+}

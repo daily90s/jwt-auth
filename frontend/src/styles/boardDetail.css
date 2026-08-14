@@ -1,0 +1,62 @@
+/* =========================
+   게시글 제목
+========================= */
+
+.detail-title {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   게시글 정보
+========================= */
+
+.detail-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 20px;
+    color: #666;
+    font-size: 15px;
+}
+
+.detail-info b {
+    color: #333;
+}
+
+/* =========================
+   구분선
+========================= */
+
+.detail-divider {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 20px 0;
+}
+
+/* =========================
+   게시글 내용
+========================= */
+
+.detail-content {
+    min-height: 250px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fafafa;
+    white-space: pre-wrap;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+/* =========================
+   버튼 영역
+========================= */
+
+.detail-button-group {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}

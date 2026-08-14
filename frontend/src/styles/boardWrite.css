@@ -1,0 +1,43 @@
+/* =========================
+   입력 폼
+========================= */
+
+.write-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* =========================
+   제목
+========================= */
+
+.write-title {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* =========================
+   내용
+========================= */
+
+.write-content {
+    width: 100%;
+    min-height: 350px;
+    resize: vertical;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+/* =========================
+   버튼
+========================= */
+
+.write-button-group {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}

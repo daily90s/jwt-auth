@@ -1,0 +1,91 @@
+spring:
+
+  application:
+    name: jwt-auth
+
+
+  # ==========================================
+  # MySQL
+  # ==========================================
+  datasource:
+
+    # 환경변수가 있으면 환경변수 사용
+    #
+    # 로컬 기본값:
+    # localhost:3306/jwt_db
+    url: ${DB_URL:jdbc:mysql://localhost:3306/jwt_db?serverTimezone=Asia/Seoul&characterEncoding=UTF-8}
+
+    # 로컬 기본값 root
+    username: ${DB_USERNAME:root}
+
+    # 비밀번호는 코드에 저장하지 않음
+    password: ${DB_PASSWORD}
+
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+
+  # ==========================================
+  # AI
+  # ==========================================
+  ai:
+
+    model:
+      chat: google-genai
+
+    google:
+
+      genai:
+
+        # Gemini API Key
+        #
+        # 환경변수:
+        # GEMINI_API_KEY
+        api-key: ${GEMINI_API_KEY}
+
+        chat:
+
+          options:
+
+            model: gemini-3.5-flash
+
+
+  # ==========================================
+  # JPA
+  # ==========================================
+  jpa:
+
+    hibernate:
+      ddl-auto: update
+
+    show-sql: true
+
+    properties:
+
+      hibernate:
+        format_sql: true
+
+
+# ==========================================
+# Logging
+# ==========================================
+logging:
+
+  level:
+
+    org.hibernate.SQL: DEBUG
+
+    org.hibernate.orm.jdbc.bind: TRACE
+
+    org.springframework.boot.autoconfigure: INFO
+
+
+# ==========================================
+# 기상청 API
+# ==========================================
+weather:
+
+  api:
+
+    # 환경변수:
+    # WEATHER_API_KEY
+    key: ${WEATHER_API_KEY}

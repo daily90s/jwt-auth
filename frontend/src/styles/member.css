@@ -1,0 +1,51 @@
+/* =========================
+   회원 정보 카드
+========================= */
+
+.member-card {
+
+    max-width: 600px;
+
+    margin: 40px auto;
+
+}
+
+/* =========================
+   정보 영역
+========================= */
+
+.member-info {
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 8px;
+
+    padding: 25px;
+
+    margin-top: 20px;
+
+}
+
+.member-info p {
+
+    margin: 12px 0;
+
+    font-size: 16px;
+
+}
+
+/* =========================
+   버튼 영역
+========================= */
+
+.member-button-group {
+
+    margin-top: 25px;
+
+    display: flex;
+
+    justify-content: flex-end;
+
+}

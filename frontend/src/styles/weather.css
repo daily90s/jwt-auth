@@ -1,0 +1,982 @@
+/*
+ * ==========================================
+ * 날씨 페이지 전체
+ * ==========================================
+ */
+.weather-page {
+    width: 100%;
+    max-width: 1400px;
+
+    margin: 0 auto;
+    padding: 32px 24px 50px;
+
+    box-sizing: border-box;
+}
+
+
+/*
+ * ==========================================
+ * 날씨 페이지 상단 영역
+ * ==========================================
+ */
+.weather-header {
+    margin-bottom: 32px;
+
+    text-align: center;
+}
+
+
+/*
+ * 페이지 제목
+ */
+.weather-title {
+    margin: 0;
+
+    font-size: 34px;
+    font-weight: 700;
+
+    color: #222222;
+}
+
+
+/*
+ * 페이지 설명
+ */
+.weather-description {
+    margin: 10px 0 0;
+
+    font-size: 15px;
+
+    color: #777777;
+}
+
+
+/*
+ * 날씨 기준 시각
+ */
+.weather-update-time {
+    margin: 6px 0 0;
+
+    font-size: 13px;
+
+    color: #9a9a9a;
+}
+
+
+/*
+ * ==========================================
+ * 지도 + 오른쪽 상세 날씨
+ * ==========================================
+ *
+ * 현재 맞춰놓은 지도 위치를 유지하기 위해
+ * flex 구조를 그대로 사용한다.
+ */
+.weather-content {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: center;
+
+    gap: 40px;
+
+    width: 100%;
+}
+
+
+/*
+ * ==========================================
+ * 지도 + 날씨 버튼 컨테이너
+ * ==========================================
+ *
+ * 지도 위 날씨 버튼 위치 계산의 기준 영역
+ *
+ * 중요:
+ * 현재 맞춰놓은 버튼 위치를 유지하기 위해
+ * PC에서는 760px을 사용한다.
+ */
+.weather-map-container {
+    position: relative;
+
+    width: 760px;
+    max-width: 760px;
+
+    margin: 0 auto;
+
+    /*
+     * 버튼이 지도 밖으로 조금 나가도
+     * 잘리지 않도록 한다.
+     */
+    overflow: visible;
+}
+
+
+/*
+ * ==========================================
+ * SVG 지도
+ * ==========================================
+ */
+.weather-map {
+    width: 100%;
+}
+
+
+/*
+ * 실제 SVG
+ *
+ * 지도 자체는 클릭하지 않고
+ * 배경 역할만 한다.
+ */
+.weather-map svg {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    pointer-events: none;
+}
+
+
+/*
+ * ==========================================
+ * SVG 시/도 영역
+ * ==========================================
+ */
+.weather-map path {
+    /*
+     * 기본 지도 색상
+     */
+    fill: #dddddd;
+
+    /*
+     * 시/도 경계선
+     */
+    stroke: #ffffff;
+    stroke-width: 1.5;
+
+    /*
+     * SVG 크기가 변해도
+     * 선 두께 유지
+     */
+    vector-effect: non-scaling-stroke;
+
+    /*
+     * 지도 자체는 클릭하지 않는다.
+     */
+    cursor: default;
+
+    transition:
+            fill 0.2s ease,
+            opacity 0.2s ease;
+}
+
+
+/*
+ * 지도 Hover
+ *
+ * 클릭은 막혀 있지만
+ * 시각적으로 아주 약하게만 반응
+ */
+.weather-map path:hover {
+    opacity: 0.95;
+}
+
+
+/*
+ * ==========================================
+ * 지도 위 지역 날씨 버튼
+ * ==========================================
+ *
+ * 형태:
+ *
+ * ┌─────────────┐
+ * │    서울      │
+ * │   ☁️  25°    │
+ * └─────────────┘
+ */
+.map-weather-button {
+    position: absolute;
+
+    /*
+     * 계산된 좌표의 중심에
+     * 버튼 중심을 맞춘다.
+     */
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    /*
+     * 버튼 크기
+     *
+     * 현재 위치를 맞춰놓은 상태이므로
+     * 가급적 변경하지 않는다.
+     */
+    width: 72px;
+    height: 48px;
+
+    padding: 4px 8px;
+
+    box-sizing: border-box;
+
+    /*
+     * 버튼 배경
+     */
+    background: rgba(255, 255, 255, 0.94);
+
+    /*
+     * 버튼 테두리
+     */
+    border: 1px solid rgba(0, 0, 0, 0.10);
+    border-radius: 8px;
+
+    /*
+     * 버튼 그림자
+     */
+    box-shadow:
+            0 2px 6px rgba(0, 0, 0, 0.10);
+
+    cursor: pointer;
+
+    white-space: nowrap;
+
+    pointer-events: auto;
+
+    z-index: 20;
+
+    transition:
+            transform 0.15s ease,
+            box-shadow 0.15s ease,
+            border-color 0.15s ease,
+            background 0.15s ease;
+}
+
+
+/*
+ * 지도 날씨 버튼 Hover
+ */
+.map-weather-button:hover {
+    transform:
+            translate(-50%, -50%)
+            scale(1.06);
+
+    box-shadow:
+            0 4px 12px rgba(0, 0, 0, 0.14);
+}
+
+
+/*
+ * 현재 선택된 지역 버튼
+ */
+.map-weather-button.active {
+    background: #ffffff;
+
+    border: 2px solid #4f8cff;
+
+    box-shadow:
+            0 4px 14px rgba(79, 140, 255, 0.25);
+}
+
+
+/*
+ * ==========================================
+ * 지도 버튼 지역명
+ * ==========================================
+ */
+.map-weather-button-name {
+    display: block;
+
+    margin-bottom: 3px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    line-height: 1;
+
+    color: #222222;
+}
+
+
+/*
+ * ==========================================
+ * 지도 버튼
+ * 날씨 이모지 + 현재 기온
+ * ==========================================
+ */
+.map-weather-button-info {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    line-height: 1;
+}
+
+
+/*
+ * 날씨 이모지
+ */
+.map-weather-button-emoji {
+    font-size: 16px;
+
+    line-height: 1;
+}
+
+
+/*
+ * 현재 기온
+ */
+.map-weather-button-info strong {
+    font-size: 12px;
+    font-weight: 700;
+
+    color: #333333;
+}
+
+
+/*
+ * ==========================================
+ * 오른쪽 날씨 상세 카드
+ * ==========================================
+ */
+.weather-detail {
+    width: 380px;
+
+    min-height: 520px;
+
+    flex-shrink: 0;
+
+    padding: 36px 38px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border: 1px solid #e1e5eb;
+    border-radius: 18px;
+
+    box-shadow:
+            0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+
+/*
+ * ==========================================
+ * 오른쪽 카드 지역명
+ * ==========================================
+ *
+ * 📍 서울
+ */
+.weather-region-header {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    margin-bottom: 24px;
+}
+
+
+/*
+ * 위치 이모지
+ */
+.weather-location-icon {
+    font-size: 18px;
+
+    line-height: 1;
+}
+
+
+/*
+ * 지역 이름
+ */
+.weather-region-name {
+    margin: 0;
+
+    font-size: 28px;
+    font-weight: 700;
+
+    color: #111111;
+}
+
+
+/*
+ * ==========================================
+ * 오른쪽 카드 메인 날씨
+ * ==========================================
+ *
+ *       ☀️
+ *       27℃
+ *       맑음
+ */
+.weather-main {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 0 24px;
+
+    margin-bottom: 20px;
+}
+
+
+/*
+ * 큰 날씨 이모지
+ */
+.weather-emoji {
+    margin-bottom: 8px;
+
+    font-size: 64px;
+
+    line-height: 1;
+}
+
+
+/*
+ * 현재 기온
+ */
+.weather-temperature {
+    font-size: 60px;
+    font-weight: 700;
+
+    line-height: 1.1;
+
+    color: #615b6d;
+}
+
+
+/*
+ * 하늘 상태
+ */
+.weather-sky {
+    margin-top: 14px;
+
+    font-size: 20px;
+    font-weight: 600;
+
+    color: #555555;
+}
+
+
+/*
+ * ==========================================
+ * 상세 날씨 정보 목록
+ * ==========================================
+ */
+.weather-info-list {
+    width: 100%;
+
+    margin-top: 10px;
+}
+
+
+/*
+ * ==========================================
+ * 상세 날씨 한 줄
+ * ==========================================
+ *
+ * 💧 습도                  70%
+ */
+.weather-info-row {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 68px;
+
+    padding: 0 6px;
+
+    box-sizing: border-box;
+
+    border-bottom: 1px solid #eeeeee;
+}
+
+
+/*
+ * 마지막 항목은
+ * 아래 선 제거
+ */
+.weather-info-row:last-child {
+    border-bottom: none;
+}
+
+
+/*
+ * 상세 정보 이름
+ */
+.weather-info-label {
+    font-size: 17px;
+
+    color: #555555;
+}
+
+
+/*
+ * 상세 정보 값
+ */
+.weather-info-row strong {
+    font-size: 17px;
+    font-weight: 700;
+
+    color: #5e5870;
+}
+
+
+/*
+ * ==========================================
+ * 지역 미선택
+ * ==========================================
+ */
+.weather-empty {
+    padding: 40px 0;
+
+    text-align: center;
+
+    font-size: 16px;
+
+    color: #777777;
+}
+
+
+/*
+ * ==========================================
+ * 로딩 / 오류
+ * ==========================================
+ */
+.weather-message {
+    padding: 50px;
+
+    text-align: center;
+
+    font-size: 17px;
+}
+
+
+/*
+ * 오류 메시지
+ */
+.weather-error {
+    color: #c62828;
+}
+
+/*
+ * ==========================================
+ * 전국 날씨 요약 영역
+ * ==========================================
+ *
+ * 지도 + 상세 날씨 영역 아래에 표시되는
+ * 전국 17개 지역의 날씨 요약 영역입니다.
+ *
+ * 기존 지도 크기와 지역 버튼 위치에는
+ * 영향을 주지 않습니다.
+ */
+.weather-summary-section {
+    width: 100%;
+
+    margin-top: 60px;
+    padding-top: 32px;
+
+    box-sizing: border-box;
+
+    border-top: 1px solid #e5e7eb;
+}
+
+
+/*
+ * ==========================================
+ * 전국 날씨 제목 영역
+ * ==========================================
+ */
+.weather-summary-header {
+    margin-bottom: 24px;
+}
+
+
+/*
+ * "전국 날씨"
+ */
+.weather-summary-header h2 {
+    margin: 0;
+
+    font-size: 26px;
+    font-weight: 700;
+
+    color: #222222;
+}
+
+
+/*
+ * 제목 아래 설명
+ */
+.weather-summary-header p {
+    margin: 7px 0 0;
+
+    font-size: 14px;
+
+    color: #888888;
+}
+
+
+/*
+ * ==========================================
+ * 전국 날씨 카드 배치
+ * ==========================================
+ *
+ * PC에서는 한 줄에 5개씩 표시합니다.
+ *
+ * 17개 지역이므로
+ *
+ * 5 / 5 / 5 / 2
+ *
+ * 형태로 배치됩니다.
+ */
+.weather-summary-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr));
+
+    gap: 14px;
+
+    width: 100%;
+}
+
+
+/*
+ * ==========================================
+ * 지역별 날씨 카드
+ * ==========================================
+ */
+.weather-summary-card {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 135px;
+
+    padding: 16px 12px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border: 1px solid #e1e5eb;
+    border-radius: 14px;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    /*
+     * button 기본 스타일 제거
+     */
+    appearance: none;
+
+    transition:
+            transform 0.15s ease,
+            border-color 0.15s ease,
+            box-shadow 0.15s ease;
+}
+
+
+/*
+ * ==========================================
+ * 카드에 마우스를 올렸을 때
+ * ==========================================
+ */
+.weather-summary-card:hover {
+    transform: translateY(-3px);
+
+    border-color: #cbd5e1;
+
+    box-shadow:
+            0 7px 18px rgba(0, 0, 0, 0.08);
+}
+
+
+/*
+ * ==========================================
+ * 현재 선택된 지역
+ * ==========================================
+ *
+ * 지도에서 선택된 지역과 동일한 지역은
+ * 파란색 테두리로 표시합니다.
+ */
+.weather-summary-card.active {
+    border-color: #4f8cff;
+
+    box-shadow:
+            0 5px 16px rgba(79, 140, 255, 0.18);
+}
+
+
+/*
+ * ==========================================
+ * 지역명
+ * ==========================================
+ */
+.weather-summary-name {
+    margin-bottom: 9px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    line-height: 1;
+
+    color: #222222;
+}
+
+
+/*
+ * ==========================================
+ * 날씨 이모지
+ * ==========================================
+ */
+.weather-summary-emoji {
+    margin-bottom: 7px;
+
+    font-size: 28px;
+
+    line-height: 1;
+}
+
+
+/*
+ * ==========================================
+ * 현재 기온
+ * ==========================================
+ */
+.weather-summary-temperature {
+    font-size: 22px;
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    color: #333333;
+}
+
+
+/*
+ * ==========================================
+ * 하늘 상태
+ * ==========================================
+ *
+ * 맑음 / 구름많음 / 흐림 등
+ */
+.weather-summary-sky {
+    margin-top: 6px;
+
+    font-size: 13px;
+
+    color: #777777;
+}
+
+/*
+ * ==========================================
+ * 태블릿
+ * ==========================================
+ *
+ * 900px 이하에서는
+ * 지도와 상세 카드를 세로로 배치한다.
+ */
+@media (max-width: 900px) {
+
+    .weather-page {
+        padding: 20px;
+    }
+
+
+    /*
+     * 지도
+     * ↓
+     * 상세 카드
+     */
+    .weather-content {
+        flex-direction: column;
+
+        align-items: center;
+
+        gap: 30px;
+    }
+
+
+    /*
+     * 태블릿에서는
+     * 지도 크기를 화면에 맞춘다.
+     */
+    .weather-map-container {
+        width: 100%;
+        max-width: 700px;
+    }
+
+
+    /*
+     * 상세 카드
+     */
+    .weather-detail {
+        width: 100%;
+
+        max-width: 700px;
+
+        min-height: auto;
+
+        margin: 0 auto;
+    }
+
+    /*
+ * ==========================================
+ * 전국 날씨 - 태블릿
+ * ==========================================
+ *
+ * PC에서는 한 줄에 5개
+ * 태블릿에서는 한 줄에 3개로 변경
+ */
+    .weather-summary-grid {
+        grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    }
+}
+
+
+/*
+ * ==========================================
+ * 모바일
+ * ==========================================
+ */
+@media (max-width: 600px) {
+
+    .weather-page {
+        padding: 16px;
+    }
+
+
+    /*
+     * 페이지 제목
+     */
+    .weather-title {
+        font-size: 26px;
+    }
+
+
+    /*
+     * 페이지 설명
+     */
+    .weather-description {
+        font-size: 14px;
+    }
+
+
+    /*
+     * 오른쪽 상세 카드
+     */
+    .weather-detail {
+        padding: 24px;
+    }
+
+
+    /*
+     * 큰 날씨 이모지
+     */
+    .weather-emoji {
+        font-size: 54px;
+    }
+
+
+    /*
+     * 현재 기온
+     */
+    .weather-temperature {
+        font-size: 46px;
+    }
+
+
+    /*
+     * 지도 날씨 버튼
+     */
+    .map-weather-button {
+        width: 62px;
+        height: 43px;
+
+        padding: 3px 5px;
+    }
+
+
+    /*
+     * 지도 버튼 지역명
+     */
+    .map-weather-button-name {
+        font-size: 11px;
+    }
+
+
+    /*
+     * 지도 버튼 이모지
+     */
+    .map-weather-button-emoji {
+        font-size: 14px;
+    }
+
+
+    /*
+     * 지도 버튼 기온
+     */
+    .map-weather-button-info strong {
+        font-size: 11px;
+    }
+
+    /*
+ * ==========================================
+ * 전국 날씨 - 모바일
+ * ==========================================
+ */
+
+    /*
+     * 전국 날씨 영역 위쪽 간격
+     */
+    .weather-summary-section {
+        margin-top: 40px;
+        padding-top: 24px;
+    }
+
+
+    /*
+     * 전국 날씨 제목 크기
+     */
+    .weather-summary-header h2 {
+        font-size: 22px;
+    }
+
+
+    /*
+     * 모바일에서는
+     * 한 줄에 지역 카드 2개씩 표시
+     */
+    .weather-summary-grid {
+        grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+    }
+
+
+    /*
+     * 모바일용 카드 크기
+     */
+    .weather-summary-card {
+        min-height: 120px;
+
+        padding: 14px 10px;
+    }
+}

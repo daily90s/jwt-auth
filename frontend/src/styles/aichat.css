@@ -1,0 +1,590 @@
+/* =========================================================
+   AI 채팅 전체 영역
+   ========================================================= */
+
+.ai-chat-layout {
+    display: flex;
+
+    width: 100%;
+    height: 650px;
+
+    margin-top: 20px;
+
+    border: 1px solid #ddd;
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    background-color: #fff;
+}
+
+
+/* =========================================================
+   왼쪽 대화방 목록
+   ========================================================= */
+
+.chat-sidebar {
+    width: 260px;
+    min-width: 260px;
+
+    display: flex;
+    flex-direction: column;
+
+    border-right: 1px solid #ddd;
+
+    background-color: #f8f8f8;
+}
+
+
+/* =========================================================
+   대화방 목록 상단
+   ========================================================= */
+
+.chat-sidebar-header {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    height: 64px;
+
+    padding: 0 18px;
+
+    box-sizing: border-box;
+
+    border-bottom: 1px solid #ddd;
+
+    background-color: #fff;
+}
+
+
+/* 대화 목록 제목 */
+
+.chat-sidebar-header h3 {
+    margin: 0;
+
+    font-size: 17px;
+
+    font-weight: 500;
+
+    color: #555;
+}
+
+
+/* =========================================================
+   새 대화 버튼
+   ========================================================= */
+
+.chat-sidebar-header .btn {
+    padding: 9px 14px;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   대화방 목록
+   ========================================================= */
+
+.chat-room-list {
+    flex: 1;
+
+    padding: 10px;
+
+    overflow-y: auto;
+
+    box-sizing: border-box;
+}
+
+
+/* 대화방이 없을 때 */
+
+.chat-room-list > p {
+    margin: 20px 10px;
+
+    color: #999;
+
+    font-size: 14px;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   개별 대화방
+   ========================================================= */
+
+.chat-room-item {
+    display: flex;
+
+    align-items: center;
+
+    width: 100%;
+
+    margin-bottom: 4px;
+
+    border-radius: 7px;
+
+    overflow: hidden;
+}
+
+
+/* 선택된 대화방 */
+
+.chat-room-item.active {
+    background-color: #e8e8e8;
+}
+
+
+/* =========================================================
+   대화방 제목
+   ========================================================= */
+
+.chat-room-title {
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 11px 12px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #333;
+
+    font-size: 14px;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+/* 대화방 제목 hover */
+
+.chat-room-title:hover {
+    background-color: #e5e5e5;
+}
+
+
+/* =========================================================
+   삭제 버튼
+   ========================================================= */
+
+.chat-room-delete {
+    flex-shrink: 0;
+
+    padding: 9px 8px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #aaa;
+
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+
+/* 삭제 버튼 hover */
+
+.chat-room-delete:hover {
+    color: #d33;
+
+    background-color: #eee;
+}
+
+
+/* =========================================================
+   오른쪽 채팅 영역
+   ========================================================= */
+
+.chat-main {
+    flex: 1;
+
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: #fff;
+}
+
+
+/* =========================================================
+   현재 대화 제목
+   ========================================================= */
+
+.chat-main-header {
+    display: flex;
+
+    align-items: center;
+
+    height: 64px;
+
+    min-height: 64px;
+
+    padding: 0 24px;
+
+    box-sizing: border-box;
+
+    border-bottom: 1px solid #ddd;
+
+    background-color: #fff;
+}
+
+
+/* 현재 대화 제목 */
+
+.chat-main-header h3 {
+    margin: 0;
+
+    color: #222;
+
+    font-size: 18px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   메시지 영역
+   ========================================================= */
+
+.chat-message-area {
+    flex: 1;
+
+    min-height: 0;
+
+    padding: 28px 32px;
+
+    overflow-y: auto;
+
+    box-sizing: border-box;
+
+    background-color: #fafafa;
+}
+
+
+/* =========================================================
+   메시지가 없을 때
+   ========================================================= */
+
+.chat-empty {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    color: #aaa;
+
+    font-size: 15px;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   개별 메시지
+   ========================================================= */
+
+.chat-message {
+    display: flex;
+
+    flex-direction: column;
+
+    max-width: 75%;
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================================================
+   사용자 메시지
+   ========================================================= */
+
+.chat-message.user {
+    margin-left: auto;
+
+    align-items: flex-end;
+}
+
+
+/* =========================================================
+   AI 메시지
+   ========================================================= */
+
+.chat-message.assistant {
+    margin-right: auto;
+
+    align-items: flex-start;
+}
+
+
+/* =========================================================
+   메시지 역할
+   ========================================================= */
+
+.chat-message-role {
+    margin-bottom: 5px;
+
+    color: #888;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   메시지 내용
+   ========================================================= */
+
+.chat-message-content {
+    padding: 12px 16px;
+
+    border-radius: 12px;
+
+    box-sizing: border-box;
+
+    line-height: 1.6;
+
+    font-size: 14px;
+
+    white-space: pre-wrap;
+
+    word-break: break-word;
+}
+
+
+/* =========================================================
+   사용자 메시지 말풍선
+   ========================================================= */
+
+.chat-message.user .chat-message-content {
+    background-color: #333;
+
+    color: #fff;
+
+    border-bottom-right-radius: 4px;
+}
+
+
+/* =========================================================
+   AI 메시지 말풍선
+   ========================================================= */
+
+.chat-message.assistant .chat-message-content {
+    background-color: #fff;
+
+    color: #333;
+
+    border: 1px solid #ddd;
+
+    border-bottom-left-radius: 4px;
+}
+
+
+/* =========================================================
+   하단 질문 입력 영역
+   ========================================================= */
+
+.chat-input-box {
+    display: flex;
+
+    align-items: flex-end;
+
+    gap: 10px;
+
+    min-height: 90px;
+
+    padding: 16px 24px;
+
+    box-sizing: border-box;
+
+    border-top: 1px solid #ddd;
+
+    background-color: #fff;
+}
+
+
+/* =========================================================
+   질문 입력창
+   ========================================================= */
+
+.chat-textarea {
+    flex: 1;
+
+    min-height: 50px;
+
+    max-height: 120px;
+
+    padding: 13px 15px;
+
+    box-sizing: border-box;
+
+    resize: vertical;
+
+    border: 1px solid #ccc;
+
+    border-radius: 10px;
+
+    outline: none;
+
+    background-color: #fff;
+
+    color: #333;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+
+/* 입력창 focus */
+
+.chat-textarea:focus {
+    border-color: #777;
+
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.04);
+}
+
+
+/* =========================================================
+   질문하기 버튼
+   ========================================================= */
+
+.chat-input-box .btn {
+    flex-shrink: 0;
+
+    height: 50px;
+
+    padding: 0 20px;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   비활성화 버튼
+   ========================================================= */
+
+.chat-input-box .btn:disabled {
+    opacity: 0.5;
+
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   스크롤바
+   ========================================================= */
+
+.chat-room-list::-webkit-scrollbar,
+.chat-message-area::-webkit-scrollbar {
+    width: 6px;
+}
+
+
+.chat-room-list::-webkit-scrollbar-thumb,
+.chat-message-area::-webkit-scrollbar-thumb {
+    background-color: #ccc;
+
+    border-radius: 10px;
+}
+
+
+.chat-room-list::-webkit-scrollbar-track,
+.chat-message-area::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+
+
+/* =========================================================
+   작은 화면 대응
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .ai-chat-layout {
+        flex-direction: column;
+
+        height: 750px;
+    }
+
+
+    .chat-sidebar {
+        width: 100%;
+
+        min-width: 0;
+
+        height: 180px;
+
+        border-right: none;
+
+        border-bottom: 1px solid #ddd;
+    }
+
+
+    .chat-sidebar-header {
+        height: 56px;
+    }
+
+
+    .chat-room-list {
+        max-height: 124px;
+    }
+
+
+    .chat-main {
+        flex: 1;
+
+        min-height: 0;
+    }
+
+
+    .chat-main-header {
+        height: 56px;
+
+        min-height: 56px;
+    }
+
+
+    .chat-message-area {
+        padding: 20px 15px;
+    }
+
+
+    .chat-message {
+        max-width: 90%;
+    }
+
+
+    .chat-input-box {
+        padding: 12px;
+
+        min-height: 78px;
+    }
+
+
+    .chat-input-box .btn {
+        height: 48px;
+
+        padding: 0 14px;
+    }
+
+}
