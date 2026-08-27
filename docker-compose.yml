@@ -1,0 +1,101 @@
+services:
+
+  # ==========================================
+  # MySQL
+  # ==========================================
+  mysql:
+    image: mysql:8.0
+    container_name: jwt-auth-mysql
+
+    environment:
+      # MySQL root 비밀번호
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+
+      # 최초 실행 시 생성할 DB
+      MYSQL_DATABASE: jwt_db
+
+    # 로컬 MySQL과 3306 포트 충돌을 피하기 위해
+    # 외부 포트는 열지 않습니다.
+    #
+    # ports:
+    #   - "3306:3306"
+
+    volumes:
+      # 컨테이너를 재생성해도 DB 데이터 유지
+      - mysql-data:/var/lib/mysql
+
+    # MySQL 정상 실행 여부 확인
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${DB_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+
+  # ==========================================
+  # Spring Boot Backend
+  # ==========================================
+  backend:
+
+    # 현재 프로젝트 루트의 Dockerfile을 사용해서
+    # backend 이미지를 직접 생성합니다.
+    #
+    # Docker Hub에서 이미지를 다운로드하지 않습니다.
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    # 생성할 이미지 이름
+    image: jwt-auth-backend
+
+    # 실행될 컨테이너 이름
+    container_name: jwt-auth-backend
+
+    ports:
+      - "8080:8080"
+
+    environment:
+
+      # Docker 내부에서는 localhost가 아니라
+      # MySQL 서비스명인 mysql로 접근합니다.
+      DB_URL: jdbc:mysql://mysql:3306/jwt_db?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+
+      DB_USERNAME: root
+      DB_PASSWORD: ${DB_PASSWORD}
+
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      WEATHER_API_KEY: ${WEATHER_API_KEY}
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+
+  # ==========================================
+  # React + Nginx Frontend
+  # ==========================================
+  frontend:
+
+    # frontend 폴더의 Dockerfile로 이미지 생성
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    image: jwt-auth-frontend
+    container_name: jwt-auth-frontend
+
+    # 브라우저 localhost:80
+    # → Nginx 컨테이너 80
+    ports:
+      - "80:80"
+
+    # backend가 먼저 실행된 후 frontend 실행
+    depends_on:
+      - backend
+
+
+# ==========================================
+# MySQL 데이터 저장 영역
+# ==========================================
+volumes:
+  mysql-data:
