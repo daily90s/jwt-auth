@@ -6,6 +6,7 @@ services:
   mysql:
     image: mysql:8.0
     container_name: jwt-auth-mysql
+    restart: unless-stopped
 
     environment:
       # MySQL root 비밀번호
@@ -70,6 +71,8 @@ services:
       mysql:
         condition: service_healthy
 
+    restart: unless-stopped
+
 
   # ==========================================
   # React + Nginx Frontend
@@ -93,6 +96,7 @@ services:
     depends_on:
       - backend
 
+    restart: unless-stopped
 
 # ==========================================
 # MySQL 데이터 저장 영역
